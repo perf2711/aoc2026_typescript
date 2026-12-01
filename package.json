@@ -12,6 +12,10 @@
   "devDependencies": {
     "@types/node": "^26.6.11",
     "prettier": "^3.10.1",
+    "tinybench": "^6.2.5",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "commander": "^15.1.0"
   }
 }
