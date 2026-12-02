@@ -4,9 +4,10 @@ import { Bench } from 'tinybench';
 import { program } from 'commander';
 
 import day1 from './day1.js';
+import day2 from './day2.js';
 import type { Part } from './common/solution.js';
 
-const solutions = [day1];
+const solutions = [day1, day2];
 
 program
   .argument('<day>', 'Number of the day to run.', (v) => parseInt(v))
