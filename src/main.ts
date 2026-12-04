@@ -2,16 +2,14 @@ import { text } from 'node:stream/consumers';
 import fs from 'node:fs/promises';
 import { Bench } from 'tinybench';
 import { program } from 'commander';
+import type { Part, Solution } from './common/solution.js';
 
-import day1 from './day1.js';
-import day2 from './day2.js';
-import day3 from './day3.js';
-import day4 from './day4.js';
-import type { Part } from './common/solution.js';
+import year2026 from './2026/index.js';
 
-const solutions = [day1, day2, day3, day4];
+const years: Record<number, Solution[]> = { 2026: year2026 };
 
 program
+  .argument('<year>', 'Year to run.', (v) => parseInt(v))
   .argument('<day>', 'Number of the day to run.', (v) => parseInt(v))
   .argument('[part]', 'Part of the solution to run.', (v) => parseInt(v))
   .option('-b, --bench', 'Run a benchmark.', false)
@@ -21,21 +19,22 @@ program.parse();
 
 const options = program.opts();
 const args = program.processedArgs;
-const day = args[0] as number;
-const part = args[1] as number | undefined;
+const year = args[0] as number;
+const day = args[1] as number;
+const part = args[2] as number | undefined;
 const bench = options.bench as boolean;
 const sample = options.sample as boolean;
 
-const solution = solutions[day - 1];
+const solution = years[year]?.[day - 1];
 if (!solution) {
-  throw new Error(`No solution for day ${day}`);
+  throw new Error(`No solution for year ${year} and day ${day}`);
 }
 
 const data = !process.stdin.isTTY
   ? await text(process.stdin)
   : !sample
-    ? await fs.readFile(`./data/day${day}.txt`, 'utf-8')
-    : await fs.readFile(`./data/day${day}_sample.txt`, 'utf-8');
+    ? await fs.readFile(`./data/${year}/day${day}.txt`, 'utf-8')
+    : await fs.readFile(`./data/${year}/day${day}_sample.txt`, 'utf-8');
 
 function runParts(parts: (Part | undefined)[]) {
   for (let i = 0; i < parts.length; i++) {

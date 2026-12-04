@@ -1,4 +1,4 @@
-import { solution } from './common/solution.js';
+import { solution } from '../common/solution.js';
 
 function checkSameChars(barcode: string, offset: number, jump: number) {
   let checkedChar = '?';

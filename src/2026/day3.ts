@@ -1,4 +1,4 @@
-import { solution } from './common/solution.js';
+import { solution } from '../common/solution.js';
 
 type TreeOrGround = '#' | '.';
 

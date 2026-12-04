@@ -1,4 +1,4 @@
-import { solution } from './common/solution.js';
+import { solution } from '../common/solution.js';
 
 export function calculate(input: string, sort: (a: number, b: number) => number) {
   return [
